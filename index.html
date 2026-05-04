@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador Interactivo - Netlify</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 0.9em;
+        }
+
+        .counter {
+            font-size: 6em;
+            font-weight: bold;
+            color: #f5576c;
+            margin: 30px 0;
+            font-family: monospace;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        button {
+            font-size: 1.5em;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            font-weight: bold;
+        }
+
+        .btn-decrement {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn-decrement:hover {
+            background: #ee5a5a;
+            transform: scale(1.05);
+        }
+
+        .btn-reset {
+            background: #4ecdc4;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background: #44bcb3;
+            transform: scale(1.05);
+        }
+
+        .btn-increment {
+            background: #95e77e;
+            color: white;
+        }
+
+        .btn-increment:hover {
+            background: #85d46e;
+            transform: scale(1.05);
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #999;
+            font-size: 0.8em;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔢 Contador Interactivo</h1>
+        <div class="subtitle">Desplegado en Netlify por JohanAcosta10</div>
+        
+        <div class="counter" id="counter">0</div>
+        
+        <div class="buttons">
+            <button class="btn-decrement" id="decrementBtn">-1</button>
+            <button class="btn-reset" id="resetBtn">⟳ Reset</button>
+            <button class="btn-increment" id="incrementBtn">+1</button>
+        </div>
+        
+        <div class="footer">
+            🇪🇸 Despliegue automático desde GitHub | Netlify CI/CD
+        </div>
+    </div>
+
+    <script>
+        let count = 0;
+        const counterElement = document.getElementById('counter');
+        const decrementBtn = document.getElementById('decrementBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const incrementBtn = document.getElementById('incrementBtn');
+
+        function updateDisplay() {
+            counterElement.textContent = count;
+            
+            // Cambiar color según valor
+            if (count > 0) {
+                counterElement.style.color = '#95e77e';
+            } else if (count < 0) {
+                counterElement.style.color = '#ff6b6b';
+            } else {
+                counterElement.style.color = '#f5576c';
+            }
+        }
+
+        decrementBtn.addEventListener('click', () => {
+            count--;
+            updateDisplay();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            count = 0;
+            updateDisplay();
+        });
+
+        incrementBtn.addEventListener('click', () => {
+            count++;
+            updateDisplay();
+        });
+
+        updateDisplay();
+    </script>
+</body>
+</html>
